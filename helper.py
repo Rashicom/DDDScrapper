@@ -1,7 +1,7 @@
 import requests, csv, os
 from colorama import Fore, Back, Style
 
-def get_companies(page=0, page_length=10, source="DMC"):
+def get_companies(page=0, page_length=10, source="D3"):
     data = {
         "Segment":-1,
         "Tags":-1,
@@ -15,7 +15,7 @@ def get_companies(page=0, page_length=10, source="DMC"):
         "Content-Type": "application/x-www-form-urlencoded"
     }
     resp = requests.post(
-        "https://dmc.ae/list/SearchFeature/ListCompanies",
+        "https://dubaidesigndistrict.com/list/SearchFeature/ListCompanies",
         data=data,
         headers=headers
     )

@@ -3,16 +3,17 @@ from colorama import Fore, Back, Style
 
 
 already_recorded_companies = get_recorded_companies()
-scrapping_locatiion = input("From where do you want to scrap (DMC, DPC, DSC) [Default: DMC]: ")
-if not scrapping_locatiion.strip():
-    scrapping_location = "DMC"
+scrapping_location = input("From where do you want to scrap (D3) [Default: D3]: ")
+if not scrapping_location.strip():
+    scrapping_location = "D3"
+
 
 page = 0
 while True:
 
     print(Fore.GREEN,f"Extracting page : {page}")
     # get companies
-    companies = get_companies(page=page, source=scrapping_locatiion)
+    companies = get_companies(page=page, source=scrapping_location)
 
     if len(companies) == 0:
         print(Fore.LIGHTRED_EX,"All companies already extracted, going to next page")
